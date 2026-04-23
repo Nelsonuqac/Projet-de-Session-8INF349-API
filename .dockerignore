@@ -1,0 +1,8 @@
+.git
+.pytest_cache
+.venv
+.vs
+__pycache__
+Tests
+db.sqlite3
+*.pyc

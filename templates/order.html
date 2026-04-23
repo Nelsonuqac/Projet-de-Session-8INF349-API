@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}INF349 - Commande {{ order_id }}{% endblock %}
+{% block heading %}Commande {{ order_id }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-kicker">Paiement et livraison</p>
+  <h2>Finalisez votre commande</h2>
+  <p>Coordonnees de livraison puis paiement securise via l'API (<code>PUT /order/{{ order_id }}</code>).</p>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h3>Recapitulatif</h3>
+    <button id="refresh-order" class="button button-secondary" type="button">Actualiser</button>
+  </div>
+  <p id="order-status" class="status" aria-live="polite"></p>
+  <div id="order-summary" class="order-summary"></div>
+  <details class="debug-box">
+    <summary>Reponse JSON brute (debug)</summary>
+    <pre id="order-output" class="output" aria-live="polite"></pre>
+  </details>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head">
+      <h3>Livraison</h3>
+    </div>
+    <p class="muted">Champs obligatoires pour <code>order</code> dans le corps JSON.</p>
+    <form id="customer-form" novalidate>
+      <label for="customer-email">Courriel</label>
+      <input id="customer-email" type="email" value="test@test.com" required>
+
+      <label for="customer-country">Pays</label>
+      <input id="customer-country" type="text" value="Canada" required>
+
+      <label for="customer-address">Adresse</label>
+      <input id="customer-address" type="text" value="201, rue President-kennedy" required>
+
+      <div class="grid-2">
+        <div>
+          <label for="customer-city">Ville</label>
+          <input id="customer-city" type="text" value="chicoutimi" required>
+        </div>
+        <div>
+          <label for="customer-province">Province</label>
+          <select id="customer-province" required>
+            <option value="QC" selected>Quebec</option>
+            <option value="ON">Ontario</option>
+            <option value="AB">Alberta</option>
+            <option value="BC">Colombie-Britannique</option>
+            <option value="NS">Nouvelle-Ecosse</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="customer-postal">Code postal</label>
+      <input id="customer-postal" type="text" value="G7X 3Y7" required>
+
+      <div class="actions">
+        <button type="submit" class="button button-primary">Enregistrer la livraison</button>
+        <span id="customer-status" class="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <pre id="customer-output" class="output" aria-live="polite">En attente.</pre>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h3>Paiement</h3>
+    </div>
+    <p class="muted">Disponible apres l'enregistrement de la livraison. Donnees envoyees comme <code>credit_card</code>.</p>
+    <form id="payment-form" novalidate>
+      <label for="card-name">Nom sur la carte</label>
+      <input id="card-name" type="text" value="John Doe" required>
+
+      <label for="card-number">Numero de carte</label>
+      <input id="card-number" type="text" inputmode="numeric" value="4242424242424242" required>
+
+      <div class="grid-3">
+        <div>
+          <label for="card-exp-month">Mois</label>
+          <input id="card-exp-month" type="number" min="1" max="12" value="12" required>
+        </div>
+        <div>
+          <label for="card-exp-year">Annee</label>
+          <input id="card-exp-year" type="number" min="2026" value="2030" required>
+        </div>
+        <div>
+          <label for="card-cvv">CVV</label>
+          <input id="card-cvv" type="password" value="123" required>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="button button-primary">Payer</button>
+        <span id="payment-status" class="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <pre id="payment-output" class="output" aria-live="polite">En attente.</pre>
+  </section>
+</div>
+
+<script id="order-id-data" type="application/json">{{ order_id|tojson }}</script>
+<script src="{{ url_for('static', filename='order.js') }}" defer></script>
+{% endblock %}

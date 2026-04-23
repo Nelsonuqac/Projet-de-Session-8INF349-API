@@ -1,0 +1,19 @@
+# Environnement virtuel
+.venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Base de données
+db.sqlite3
+
+# Fichiers temporaires / OS
+.DS_Store
+Thumbs.db
+
+# Fichiers de tests curl (optionnel)
+card.json
+client.json
+order.json
+paytest.json

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}INF349 - Accueil{% endblock %}
+{% block heading %}Boutique en ligne{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-kicker">INF349</p>
+  <h2>Catalogue, panier et commande</h2>
+  <p>
+    Parcourez les produits, ajoutez-les au panier puis validez votre commande.
+    Le serveur reste inchange : <code>GET /</code>, <code>POST /order</code>.
+  </p>
+</section>
+
+<div class="store-layout">
+  <section class="card catalog-card">
+    <div class="card-head">
+      <h3>Catalogue</h3>
+      <button id="load-products" class="button button-secondary" type="button">Actualiser</button>
+    </div>
+    <p id="products-status" class="status" aria-live="polite"></p>
+    <div id="products-grid" class="products-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="card cart-card">
+    <div class="card-head">
+      <h3>Panier</h3>
+    </div>
+    <div id="cart-empty" class="muted">Votre panier est vide.</div>
+    <div id="cart-items" class="cart-items"></div>
+    <p class="cart-total">Sous-total (estimatif) <strong id="cart-subtotal">0,00 $</strong></p>
+    <p class="muted">Les frais et taxes definitifs sont calcules par l'API apres la commande.</p>
+    <button id="checkout-button" type="button" class="button button-primary">Passer la commande</button>
+    <p id="checkout-status" class="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h3>Suivre une commande</h3>
+  </div>
+  <p class="muted">Si vous connaissez le numero de commande, ouvrez la page de paiement et livraison.</p>
+  <form id="open-order-form" class="inline-form" novalidate>
+    <input id="order-id" name="order-id" type="number" min="1" inputmode="numeric" placeholder="No de commande" required>
+    <button type="submit" class="button button-primary">Ouvrir</button>
+  </form>
+</section>
+
+<template id="product-card-template">
+  <article class="product-card">
+    <div class="product-image" aria-hidden="true"></div>
+    <div class="product-body">
+      <h4 class="product-name"></h4>
+      <p class="product-price"></p>
+      <p class="product-description"></p>
+      <div class="product-actions">
+        <input class="qty-input" type="number" min="1" value="1" inputmode="numeric">
+        <button class="button button-primary add-to-cart" type="button">Ajouter</button>
+      </div>
+      <p class="stock-status"></p>
+    </div>
+  </article>
+</template>
+
+<template id="cart-item-template">
+  <div class="cart-item">
+    <div class="cart-item-head">
+      <span class="cart-item-name"></span>
+      <span class="cart-item-price"></span>
+    </div>
+    <div class="cart-item-actions">
+      <button type="button" class="qty-btn minus">-</button>
+      <span class="cart-item-qty"></span>
+      <button type="button" class="qty-btn plus">+</button>
+      <button type="button" class="link-danger remove">Retirer</button>
+    </div>
+  </div>
+</template>
+
+<script src="{{ url_for('static', filename='index.js') }}" defer></script>
+{% endblock %}
